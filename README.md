@@ -36,34 +36,35 @@ These tools allow Claude (or any MCP client) to perform real crypto market analy
 
 ## 🏗️ Architecture Overview
 
-main.py (entrypoint for MCP)
-|
-→ src/server.py (FastMCP server + tool definitions)
-|
-├── src/exchanges/ccxt_wrapper.py (crypto data fetch logic)
-├── src/schemas/market.py (Pydantic response models)
-└── tests/ (pytest test suite)
+main.py                     # MCP entrypoint
+   |
+   → src/server.py          # FastMCP server + tool definitions
+           |
+           ├── src/exchanges/ccxt_wrapper.py    # Crypto data fetch logic (CCXT)
+           ├── src/schemas/market.py            # Pydantic response models
+           └── tests/                           # Unit test suite (pytest)
+
 
 
 ### 🔄 Data Flow Diagram
 
 Claude Desktop
-|
-| (MCP Tool Call)
-v
+      |
+      |  (MCP Tool Call)
+      v
 FastMCP Server (server.py)
-|
-| calls
-v
+      |
+      | calls
+      v
 CCXT Wrapper (ccxt_wrapper.py)
-|
-| fetches
-v
+      |
+      | fetches
+      v
 Exchange APIs (Binance, Kraken, Coinbase, etc.)
-|
-| returns data
-v
-FastMCP → Claude Desktop → Display to user
+      |
+      | returns data
+      v
+FastMCP → Claude Desktop → User Display
 
 ---
 
@@ -73,18 +74,19 @@ crypto-mcp-server/
 ├── main.py
 │
 ├── src/
-│ ├── server.py # MCP tool definitions
-│ ├── exchanges/
-│ │ └── ccxt_wrapper.py # CCXT integration + caching
-│ ├── schemas/
-│ │ └── market.py # Pydantic response models
+│   ├── server.py                  # MCP tool definitions
+│   ├── exchanges/
+│   │   └── ccxt_wrapper.py        # CCXT integration + caching
+│   ├── schemas/
+│   │   └── market.py              # Pydantic response models
 │
 ├── tests/
-│ ├── test_realtime.py # realtime_price tests
-│ ├── test_historical.py # historical_data tests
+│   ├── test_realtime.py           # realtime_price tests
+│   ├── test_historical.py         # historical_data tests
 │
 ├── requirements.txt
 └── README.md
+
 
 
 ---
