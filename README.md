@@ -33,9 +33,9 @@ Returns server health/status.
 These tools allow Claude (or any MCP client) to perform real crypto market analysis live.
 
 ---
-
 ## 🏗️ Architecture Overview
 
+```text
 main.py                     # MCP entrypoint
    |
    → src/server.py          # FastMCP server + tool definitions
@@ -43,11 +43,10 @@ main.py                     # MCP entrypoint
            ├── src/exchanges/ccxt_wrapper.py    # Crypto data fetch logic (CCXT)
            ├── src/schemas/market.py            # Pydantic response models
            └── tests/                           # Unit test suite (pytest)
-
-
-
+```
+---
 ### 🔄 Data Flow Diagram
-
+```text
 Claude Desktop
       |
       |  (MCP Tool Call)
@@ -66,9 +65,10 @@ Exchange APIs (Binance, Kraken, Coinbase, etc.)
       v
 FastMCP → Claude Desktop → User Display
 
+```
 ---
-
 ## 📁 Folder Structure
+```text
 crypto-mcp-server/
 │
 ├── main.py
@@ -86,10 +86,16 @@ crypto-mcp-server/
 │
 ├── requirements.txt
 └── README.md
-
-
-
----
+```
+### 🚀 Technologies Used
+| Technology   | Purpose                                   |
+| ------------ | ----------------------------------------- |
+| **FastMCP**  | Expose MCP tools + manage server runtime  |
+| **CCXT**     | Access real-time + historical crypto data |
+| **Pydantic** | Strict schema validation                  |
+| **TTLCache** | Cache responses for improved performance  |
+| **uv**       | High-performance Python runner            |
+| **pytest**   | Unit testing framework                    |
 
 ## ⚙️ Installing & Running the MCP Server
 
@@ -98,4 +104,104 @@ crypto-mcp-server/
 git clone https://github.com/YOUR-USERNAME/crypto-mcp-server.git
 cd crypto-mcp-server
 ```
+---
+### **2️⃣ Create Virtual Environment**
+```bash
+python -m venv .venv
+```
+Activate it:
+```bash
+.venv\Scripts\activate
+```
+---
+### **3️⃣ Install Dependencies**
+With uv:
+```bash
+uv sync
+
+```
+with pip:
+```bash
+pip install -r requirements.txt
+
+```
+---
+### **4️⃣ Run the Server Manually (for debugging)**
+```bash
+uv run main.py
+```
+
+### **Using the MCP Server with Claude Desktop**
+```bash
+uv run mcp install main.py
+```
+## 🔍 MCP Tools (API) Documentation  
+
+Below are all available MCP tools exposed by the Crypto MCP Server and examples of how Claude interacts with them.
+
+---
+
+### 🟦 1. Realtime Price Tool  
+
+**Tool name:** `realtime_price`  
+Fetches the **live market price** of any crypto trading pair.
+
+#### **Arguments**
+| Name     | Type   | Description                         | Example        |
+|----------|--------|-------------------------------------|----------------|
+| exchange | string | Exchange to fetch data from         | `"binance"`    |
+| symbol   | string | Trading pair (base/quote currency)  | `"BTC/USDT"`   |
+
+#### **Example Return**
+```json
+{
+  "exchange": "binance",
+  "symbol": "BTC/USDT",
+  "price": 68000.2,
+  "bid": 67995.1,
+  "ask": 68005.4,
+  "timestamp": 1731342335000
+}
+```
+### 🟩 2. Historical OHLCV Tool  
+
+**Tool name:** `historical_data`  
+Fetches OHLCV candles (Open, High, Low, Close, Volume) for a trading pair.
+
+#### **Arguments**
+| Name      | Type   | Description                    | Example      |
+|-----------|--------|--------------------------------|--------------|
+| exchange  | string | Exchange to query              | `"binance"`  |
+| symbol    | string | Trading pair                   | `"BTC/USDT"` |
+| timeframe | string | CCXT timeframe (1m, 5m, 1h...) | `"1h"`       |
+| limit     | int    | Number of candles to fetch     | `10`         |
+
+#### **Example Prompt**
+Get 10 1h candles of BTC/USDT from Binance.
+
+#### **Return Format**
+Returned as a list of arrays:
+[timestamp, open, high, low, close, volume]
+
+### 🟨 3. Supported Markets Tool  
+
+**Tool name:** `supported_markets`  
+Returns all tradable markets (symbols) available on a crypto exchange.
+
+#### **Example Prompt**
+  List all supported markets for Binance.
+
+#### **Return Example**
+```json
+[
+  "BTC/USDT",
+  "ETH/USDT",
+  "SOL/USDT",
+  "XRP/USDT",
+  
+]
+
+```
+
+
 
