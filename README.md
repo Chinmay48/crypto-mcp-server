@@ -33,6 +33,20 @@ Returns server health/status.
 These tools allow Claude (or any MCP client) to perform real crypto market analysis live.
 
 ---
+## 📸 Demo Screenshots
+
+
+<img src="assets/demo1.png" width="600">
+
+
+<img src="assets/demo2.png" width="600">
+
+
+<img src="assets/demo3.png" width="600">
+
+<img src="assets/demo4.png" width="600">
+
+---
 ## 🏗️ Architecture Overview
 
 ```text
